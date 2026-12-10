@@ -15,9 +15,10 @@ def test_health_check_ok(client):
 
 
 def test_status_check_ok(client):
-    response = client.get("/status")
-    assert response.status_code == status.HTTP_200_OK
-    assert response.json() == {"status": "ok", "database": "connected"}
+    for path in ("/status", "/api/v1/health", "/api/v1/status"):
+        response = client.get(path)
+        assert response.status_code == status.HTTP_200_OK
+        assert response.json() == {"status": "ok", "database": "connected"}
 
 
 def test_health_check_db_failure(client):

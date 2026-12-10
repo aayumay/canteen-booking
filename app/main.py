@@ -106,6 +106,8 @@ def root_status():
 
 @app.get("/health")
 @app.get("/status")
+@app.get("/api/v1/health")
+@app.get("/api/v1/status")
 def health():
     try:
         with engine.connect() as conn:
