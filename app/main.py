@@ -98,7 +98,14 @@ app.include_router(announcements.router, prefix="/api/v1")
 app.include_router(media.router, prefix="/api/v1")
 
 
+@app.get("/")
+def root_status():
+    """Lightweight liveness check for root URL visits."""
+    return {"status": "ok", "service": "Canteen Booking System"}
+
+
 @app.get("/health")
+@app.get("/status")
 def health():
     try:
         with engine.connect() as conn:
